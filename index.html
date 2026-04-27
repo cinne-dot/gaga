@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人作品集展示</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 全局CSS变量定义 - 方便一键修改主题色和样式 */
+        :root {
+            /* 主色调 */
+            --primary-color: #000000;
+            --secondary-color: #ffffff;
+            --accent-color: #666666;
+            --light-gray: #f5f5f5;
+            --medium-gray: #e0e0e0;
+            
+            /* 字体 */
+            --font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --font-size-large: 3.5rem;
+            --font-size-medium: 1.5rem;
+            --font-size-normal: 1rem;
+            --font-size-small: 0.875rem;
+            
+            /* 间距 */
+            --spacing-large: 4rem;
+            --spacing-medium: 2rem;
+            --spacing-small: 1rem;
+            --spacing-xsmall: 0.5rem;
+            
+            /* 圆角 */
+            --border-radius: 8px;
+            --border-radius-circle: 50%;
+            
+            /* 阴影 */
+            --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.1);
+            
+            /* 过渡效果 */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+        }
+        
+        /* 全局重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-family);
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            line-height: 1.6;
+            padding: var(--spacing-medium);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* 顶部标题区 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--spacing-large);
+            padding-bottom: var(--spacing-medium);
+            border-bottom: 1px solid var(--medium-gray);
+        }
+        
+        .title-container {
+            position: relative;
+        }
+        
+        .main-title {
+            font-size: var(--font-size-large);
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        
+        .record-icon {
+            display: inline-block;
+            width: 48px;
+            height: 48px;
+            position: relative;
+            top: 8px;
+            margin: 0 4px;
+        }
+        
+        .record-icon i {
+            font-size: 48px;
+            color: var(--primary-color);
+            animation: spin 8s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .year {
+            font-size: var(--font-size-small);
+            font-weight: 400;
+            color: var(--accent-color);
+            text-align: right;
+        }
+        
+        /* 个人信息区 */
+        .profile-section {
+            display: flex;
+            margin-bottom: var(--spacing-large);
+            align-items: center;
+        }
+        
+        .avatar-container {
+            width: 120px;
+            height: 120px;
+            border-radius: var(--border-radius-circle);
+            overflow: hidden;
+            margin-right: var(--spacing-medium);
+            border: 1px solid var(--medium-gray);
+            flex-shrink: 0;
+        }
+        
+        .avatar {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-info h2 {
+            font-size: var(--font-size-medium);
+            font-weight: 600;
+            margin-bottom: var(--spacing-xsmall);
+        }
+        
+        .profile-info p {
+            font-size: var(--font-size-normal);
+            color: var(--accent-color);
+            max-width: 600px;
+        }
+        
+        /* 功能按钮和音频区 */
+        .action-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-large);
+            flex-wrap: wrap;
+            gap: var(--spacing-medium);
+        }
+        
+        .buttons-container {
+            display: flex;
+            gap: var(--spacing-small);
+        }
+        
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: var(--font-size-normal);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            min-width: 120px;
+            text-decoration: none;
+        }
+        
+        .action-btn i {
+            margin-right: 8px;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .audio-player {
+            display: flex;
+            align-items: center;
+            background-color: var(--light-gray);
+            border-radius: var(--border-radius);
+            padding: 12px 20px;
+        }
+        
+        .waveform {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+        }
+        
+        .waveform span {
+            display: inline-block;
+            width: 4px;
+            height: 20px;
+            background-color: var(--primary-color);
+            margin-right: 3px;
+            border-radius: 2px;
+            animation: wave 1.2s ease-in-out infinite;
+        }
+        
+        .waveform span:nth-child(2) { animation-delay: 0.1s; }
+        .waveform span:nth-child(3) { animation-delay: 0.2s; }
+        .waveform span:nth-child(4) { animation-delay: 0.3s; }
+        .waveform span:nth-child(5) { animation-delay: 0.4s; }
+        
+        @keyframes wave {
+            0%, 100% { height: 10px; }
+            50% { height: 20px; }
+        }
+        
+        .play-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--border-radius-circle);
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+        }
+        
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        /* 作品视频卡片区 */
+        .works-section {
+            margin-bottom: var(--spacing-large);
+        }
+        
+        .section-title {
+            font-size: var(--font-size-medium);
+            font-weight: 600;
+            margin-bottom: var(--spacing-medium);
+        }
+        
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-medium);
+        }
+        
+        .work-card {
+            background-color: var(--secondary-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: all var(--transition-normal);
+            cursor: pointer;
+        }
+        
+        .work-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            background-color: var(--light-gray);
+        }
+        
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .video-play-btn {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--border-radius-circle);
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+            transition: all var(--transition-fast);
+        }
+        
+        .video-play-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .work-title {
+            padding: var(--spacing-small);
+            font-weight: 500;
+            font-size: var(--font-size-normal);
+        }
+        
+        /* 视频详情页样式 */
+        .video-detail {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .detail-content {
+            background-color: var(--secondary-color);
+            width: 90%;
+            max-width: 1000px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            padding: var(--spacing-medium);
+            position: relative;
+        }
+        
+        .detail-video-container {
+            width: 100%;
+            height: 500px;
+            margin-bottom: var(--spacing-medium);
+            position: relative;
+        }
+        
+        .detail-video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .detail-description {
+            font-size: var(--font-size-normal);
+            line-height: 1.6;
+            color: var(--accent-color);
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--border-radius-circle);
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 1001;
+        }
+        
+        /* 视频切换按钮 */
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: var(--border-radius-circle);
+            background-color: rgba(255, 255, 255, 0.2);
+            color: var(--secondary-color);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 1001;
+            transition: all var(--transition-fast);
+        }
+        
+        .nav-btn:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .nav-btn.prev {
+            left: 20px;
+        }
+        
+        .nav-btn.next {
+            right: 20px;
+        }
+        
+        .nav-btn.hidden {
+            display: none;
+        }
+        
+        /* 微信二维码弹窗样式 */
+        .wechat-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--secondary-color);
+            width: 90%;
+            max-width: 400px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            padding: var(--spacing-medium);
+            text-align: center;
+        }
+        
+        .modal-content h3 {
+            margin-bottom: var(--spacing-small);
+            font-size: var(--font-size-medium);
+        }
+        
+        .modal-content p {
+            color: var(--accent-color);
+            margin-bottom: var(--spacing-medium);
+        }
+        
+        .qrcode-container {
+            width: 250px;
+            height: 250px;
+            margin: 0 auto var(--spacing-medium);
+            background-color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+        
+        .qrcode-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .qrcode-placeholder {
+            color: var(--accent-color);
+            font-size: var(--font-size-small);
+        }
+        
+        /* 简历弹窗样式 */
+        .resume-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .resume-modal-content {
+            background-color: var(--secondary-color);
+            width: 90%;
+            max-width: 800px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            padding: var(--spacing-medium);
+            text-align: center;
+        }
+        
+        .resume-modal-content h3 {
+            margin-bottom: var(--spacing-small);
+            font-size: var(--font-size-medium);
+        }
+        
+        .resume-container {
+            width: 100%;
+            max-height: 600px;
+            overflow-y: auto;
+            margin: 0 auto var(--spacing-medium);
+            background-color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+        
+        .resume-img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .resume-placeholder {
+            color: var(--accent-color);
+            font-size: var(--font-size-small);
+            padding: var(--spacing-medium);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .works-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .works-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .action-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .buttons-container {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            
+            .audio-player {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .resume-modal-content {
+                max-width: 90%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .profile-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .avatar-container {
+                margin-right: 0;
+                margin-bottom: var(--spacing-medium);
+            }
+            
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .record-icon {
+                width: 36px;
+                height: 36px;
+            }
+            
+            .record-icon i {
+                font-size: 36px;
+            }
+            
+            .detail-video-container {
+                height: 300px;
+            }
+            
+            .qrcode-container {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .nav-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .resume-container {
+                max-height: 400px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .works-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 100%;
+            }
+            
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .record-icon {
+                width: 28px;
+                height: 28px;
+            }
+            
+            .record-icon i {
+                font-size: 28px;
+            }
+            
+            .nav-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+            
+            .nav-btn.prev {
+                left: 10px;
+            }
+            
+            .nav-btn.next {
+                right: 10px;
+            }
+            
+            .resume-container {
+                max-height: 300px;
+            }
+        }
+        
+        /* 占位符样式 */
+        .editable {
+            outline: 1px dashed #ccc;
+            min-height: 1.5em;
+            min-width: 50px;
+        }
+        
+        .editable:hover {
+            outline: 1px dashed #999;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部标题区 -->
+    <header class="header">
+        <div class="title-container">
+            <h1 class="main-title" id="main-title">
+                SH<span class="record-icon"><i class="fas fa-compact-disc"></i></span>WREEL
+            </h1>
+        </div>
+        <div class="year">
+            <span>TIME </span><span id="year-text">2025</span>
+        </div>
+    </header>
+    
+    <!-- 个人信息区 -->
+    <section class="profile-section">
+        <div class="avatar-container">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" 
+                 alt="头像" class="avatar" id="avatar-img">
+        </div>
+        <div class="profile-info">
+            <h2 id="basic-info-text">姓名 年龄 院校</h2>
+            <p id="personal-description-text">这里是一段个人简介文案，简要介绍您的专业背景、技能特长、设计理念和职业目标。这段文字应该简洁有力，突出您的个人特色和职业方向。</p>
+        </div>
+    </section>
+    
+    <!-- 功能按钮和音频区 -->
+    <section class="action-section">
+        <div class="buttons-container">
+            <a href="#" class="action-btn" id="wechat-btn">
+                <i class="fab fa-weixin"></i>
+                <span id="wechat-btn-text">微信联系</span>
+            </a>
+            <a href="#" class="action-btn" id="resume-btn">
+                <i class="fas fa-file-alt"></i>
+                <span id="resume-btn-text">我的简历</span>
+            </a>
+            <a href="tel:18946469604" class="action-btn" id="phone-btn">
+                <i class="fas fa-phone-alt"></i>
+                <span id="phone-btn-text">拨号联系</span>
+            </a>
+        </div>
+        <div class="audio-player">
+            <div class="waveform">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <button class="play-btn" id="audio-play-btn">
+                <i class="fas fa-play"></i>
+            </button>
+            <audio id="background-audio" loop>
+                <source src="https://assets.mixkit.co/music/preview/mixkit-tech-house-vibes-130.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </section>
+    
+    <!-- 作品视频卡片区 -->
+    <section class="works-section">
+        <h3 class="section-title">作品展示</h3>
+        <div class="works-grid" id="works-grid">
+            <!-- 作品卡片将通过JavaScript动态生成 -->
+        </div>
+    </section>
+    
+    <!-- 视频详情页 -->
+    <div class="video-detail" id="video-detail">
+        <button class="close-btn" id="close-detail">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <!-- 上一个视频按钮 -->
+        <button class="nav-btn prev" id="prev-video-btn">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        
+        <!-- 下一个视频按钮 -->
+        <button class="nav-btn next" id="next-video-btn">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        
+        <div class="detail-content">
+            <div class="detail-video-container">
+                <video id="detail-video" controls>
+                    <source src="" type="video/mp4">
+                </video>
+            </div>
+            <p id="detail-description" class="detail-description"></p>
+        </div>
+    </div>
+    
+    <!-- 微信二维码弹窗 -->
+    <div class="wechat-modal" id="wechat-modal">
+        <div class="modal-content">
+            <button class="close-btn" id="close-wechat-modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3>微信联系</h3>
+            <p>扫描下方二维码添加我的微信，或保存二维码图片到手机相册</p>
+            <div class="qrcode-container">
+                <img id="qrcode-img" class="qrcode-img" src="" alt="微信二维码">
+                <div id="qrcode-placeholder" class="qrcode-placeholder">
+                    <i class="fas fa-qrcode" style="font-size: 4rem; margin-bottom: 1rem; display: block; color: #ccc;"></i>
+                    <span>微信二维码占位符</span>
+                </div>
+            </div>
+            <p>请备注您的姓名和来意</p>
+        </div>
+    </div>
+    
+    <!-- 简历弹窗 -->
+    <div class="resume-modal" id="resume-modal">
+        <div class="resume-modal-content">
+            <button class="close-btn" id="close-resume-modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3>我的简历</h3>
+            <p>以下是我的个人简历，您可以保存图片或下载查看</p>
+            <div class="resume-container">
+                <img id="resume-img" class="resume-img" src="" alt="个人简历">
+                <div id="resume-placeholder" class="resume-placeholder">
+                    <i class="fas fa-file-image" style="font-size: 4rem; margin-bottom: 1rem; display: block; color: #ccc;"></i>
+                    <span>简历图片占位符</span>
+                    <br>
+                    <span style="font-size: 0.8rem; margin-top: 0.5rem; display: block;">
+                        请在此处替换为您的简历图片链接（JPEG格式）
+                    </span>
+                </div>
+            </div>
+            <p>点击图片可放大查看，按ESC键或点击右上角关闭</p>
+        </div>
+    </div>
+    
+    <script>
+        // 默认作品数据
+        const defaultWorksData = [
+            {
+                id: 1,
+                title: "项目一：品牌视觉设计",
+                videoSrc: "https://assets.mixkit.co/videos/preview/mixkit-tree-with-yellow-flowers-1173-large.mp4",
+                description: "这是一个品牌视觉设计项目，展示了从概念到最终实现的完整设计流程。项目包括了Logo设计、视觉识别系统和品牌应用等多个方面。"
+            },
+            {
+                id: 2,
+                title: "项目二：UI/UX设计",
+                videoSrc: "https://assets.mixkit.co/videos/preview/mixkit-going-down-a-curved-highway-through-a-mountain-range-41576-large.mp4",
+                description: "这是一个移动应用UI/UX设计案例，展示了用户界面设计、用户体验流程和交互原型。项目注重可用性和视觉美感。"
+            },
+            {
+                id: 3,
+                title: "项目三：动态图形设计",
+                videoSrc: "https://assets.mixkit.co/videos/preview/mixkit-white-clouds-on-a-blue-sky-background-2408-large.mp4",
+                description: "这是一个动态图形设计项目，结合了2D动画和3D元素，创造了引人入胜的视觉体验。展示了运动设计的基本原则和应用。"
+            },
+            {
+                id: 4,
+                title: "项目四：插画设计",
+                videoSrc: "https://assets.mixkit.co/videos/preview/mixkit-a-girl-in-a-swimsunt-at-the-swimming-pool-1225-large.mp4",
+                description: "这是一系列数字插画作品，展示了从概念草图到最终成品的创作过程。作品风格独特，色彩鲜明，富有表现力。"
+            },
+            {
+                id: 5,
+                title: "项目五：包装设计",
+                videoSrc: "https://assets.mixkit.co/videos/preview/mixkit-palm-tree-in-front-of-the-sun-1170-large.mp4",
+                description: "这是一个产品包装设计项目，专注于创造吸引人的视觉外观和功能性包装解决方案。结合了品牌识别和用户体验。"
+            },
+            {
+                id: 6,
+                title: "项目六：网页设计",
+                videoSrc: "https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-woman-playing-with-yarn-3970-large.mp4",
+                description: "这是一个响应式网页设计项目，展示了从线框图到最终实现的设计过程。注重布局、排版和交互细节。"
+            },
+            {
+                id: 7,
+                title: "项目七：摄影作品",
+                videoSrc: "https://assets.mixkit.co/videos/preview/mixkit-hands-holding-a-chess-queen-3971-large.mp4",
+                description: "这是一组摄影作品，展示了在光线、构图和主题表达方面的专业技巧。每张照片都讲述了一个独特的故事。"
+            },
+            {
+                id: 8,
+                title: "项目八：视频编辑",
+                videoSrc: "https://assets.mixkit.co/videos/preview/mixkit-a-young-woman-listening-to-music-on-her-headphones-while-3972-large.mp4",
+                description: "这是一个视频编辑项目，展示了剪辑、调色、音频处理和特效合成的完整流程。作品具有高度的专业性和艺术性。"
+            }
+        ];
+        
+        // 当前在视频详情页显示的视频ID
+        let currentVideoId = 1;
+        
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            // 从本地存储加载数据，如果没有则使用默认数据
+            let worksData = JSON.parse(localStorage.getItem('worksData')) || defaultWorksData;
+            let pageData = JSON.parse(localStorage.getItem('pageData')) || {
+                mainTitle: "SH<span class=\"record-icon\"><i class=\"fas fa-compact-disc\"></i></span>WREEL",
+                year: "2025",
+                avatarUrl: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+                basicInfo: "姓名 年龄 院校",
+                personalDescription: "这里是一段个人简介文案，简要介绍您的专业背景、技能特长、设计理念和职业目标。这段文字应该简洁有力，突出您的个人特色和职业方向。",
+                wechatText: "微信联系",
+                wechatQrcodeUrl: "",
+                resumeText: "我的简历",
+                resumeJpgUrl: "",
+                phoneText: "拨号联系",
+                phoneNumber: "18946469604",
+                audioUrl: "https://assets.mixkit.co/music/preview/mixkit-tech-house-vibes-130.mp3"
+            };
+            
+            // 初始化页面内容
+            function initializePage() {
+                // 设置基本信息
+                document.getElementById('main-title').innerHTML = pageData.mainTitle;
+                document.getElementById('year-text').textContent = pageData.year;
+                document.getElementById('avatar-img').src = pageData.avatarUrl;
+                document.getElementById('basic-info-text').textContent = pageData.basicInfo;
+                document.getElementById('personal-description-text').textContent = pageData.personalDescription;
+                document.getElementById('wechat-btn-text').textContent = pageData.wechatText;
+                document.getElementById('resume-btn-text').textContent = pageData.resumeText;
+                document.getElementById('phone-btn-text').textContent = pageData.phoneText;
+                document.getElementById('phone-btn').href = `tel:${pageData.phoneNumber}`;
+                document.getElementById('background-audio').querySelector('source').src = pageData.audioUrl;
+                document.getElementById('background-audio').load();
+                
+                // 设置微信二维码
+                if (pageData.wechatQrcodeUrl) {
+                    document.getElementById('qrcode-img').src = pageData.wechatQrcodeUrl;
+                    document.getElementById('qrcode-img').style.display = 'block';
+                    document.getElementById('qrcode-placeholder').style.display = 'none';
+                } else {
+                    document.getElementById('qrcode-img').style.display = 'none';
+                    document.getElementById('qrcode-placeholder').style.display = 'flex';
+                }
+                
+                // 设置简历图片
+                if (pageData.resumeJpgUrl) {
+                    document.getElementById('resume-img').src = pageData.resumeJpgUrl;
+                    document.getElementById('resume-img').style.display = 'block';
+                    document.getElementById('resume-placeholder').style.display = 'none';
+                } else {
+                    document.getElementById('resume-img').style.display = 'none';
+                    document.getElementById('resume-placeholder').style.display = 'flex';
+                }
+                
+                // 生成作品卡片
+                generateWorkCards(worksData);
+            }
+            
+            // 生成作品卡片
+            function generateWorkCards(worksData) {
+                const worksGrid = document.getElementById('works-grid');
+                worksGrid.innerHTML = '';
+                
+                worksData.forEach(work => {
+                    const workCard = document.createElement('div');
+                    workCard.className = 'work-card';
+                    workCard.setAttribute('data-id', work.id);
+                    
+                    workCard.innerHTML = `
+                        <div class="video-container">
+                            <video preload="metadata" muted playsinline>
+                                <source src="${work.videoSrc}" type="video/mp4">
+                            </video>
+                            <button class="video-play-btn" data-id="${work.id}">
+                                <i class="fas fa-pause"></i>
+                            </button>
+                        </div>
+                        <div class="work-title">${work.title}</div>
+                    `;
+                    
+                    worksGrid.appendChild(workCard);
+                });
+                
+                // 重新绑定卡片事件
+                bindCardEvents(worksData);
+            }
+            
+            // 绑定卡片事件
+            function bindCardEvents(worksData) {
+                const videoCards = document.querySelectorAll('.work-card');
+                const videoDetail = document.getElementById('video-detail');
+                const detailVideo = document.getElementById('detail-video');
+                const detailDescription = document.getElementById('detail-description');
+                const closeDetailBtn = document.getElementById('close-detail');
+                const prevVideoBtn = document.getElementById('prev-video-btn');
+                const nextVideoBtn = document.getElementById('next-video-btn');
+                
+                videoCards.forEach(card => {
+                    const videoPlayBtn = card.querySelector('.video-play-btn');
+                    const video = card.querySelector('video');
+                    
+                    // 自动播放视频（静音播放）
+                    setTimeout(() => {
+                        video.play().catch(e => {
+                            console.log("自动播放被阻止，需要用户交互", e);
+                        });
+                    }, 300);
+                    
+                    // 点击卡片打开详情页
+                    card.addEventListener('click', function(e) {
+                        if (e.target !== videoPlayBtn && !videoPlayBtn.contains(e.target)) {
+                            const workId = parseInt(card.getAttribute('data-id'));
+                            const work = worksData.find(w => w.id === workId);
+                            
+                            if (work) {
+                                currentVideoId = workId;
+                                loadVideoDetail(work);
+                                videoDetail.style.display = 'flex';
+                                detailVideo.play();
+                                updateNavButtons(worksData);
+                            }
+                        }
+                    });
+                    
+                    // 视频播放按钮点击事件
+                    videoPlayBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        
+                        if (video.paused) {
+                            video.play();
+                            videoPlayBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                        } else {
+                            video.pause();
+                            videoPlayBtn.innerHTML = '<i class="fas fa-play"></i>';
+                        }
+                    });
+                    
+                    // 视频播放状态变化
+                    video.addEventListener('play', function() {
+                        videoPlayBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                    });
+                    
+                    video.addEventListener('pause', function() {
+                        videoPlayBtn.innerHTML = '<i class="fas fa-play"></i>';
+                    });
+                    
+                    // 视频加载完成时自动播放
+                    video.addEventListener('loadeddata', function() {
+                        video.muted = true; // 确保静音播放
+                        video.play().catch(e => {
+                            // 自动播放被阻止时的处理
+                            console.log("自动播放被阻止:", e);
+                        });
+                    });
+                    
+                    // 鼠标悬停时增加音量
+                    card.addEventListener('mouseenter', function() {
+                        video.muted = false;
+                        video.volume = 0.3; // 设置较低的音量
+                    });
+                    
+                    card.addEventListener('mouseleave', function() {
+                        video.muted = true; // 离开时恢复静音
+                    });
+                });
+                
+                // 加载视频详情
+                function loadVideoDetail(work) {
+                    detailVideo.src = work.videoSrc;
+                    detailDescription.textContent = work.description;
+                }
+                
+                // 更新导航按钮状态
+                function updateNavButtons(worksData) {
+                    // 显示/隐藏上一个按钮
+                    if (currentVideoId <= 1) {
+                        prevVideoBtn.classList.add('hidden');
+                    } else {
+                        prevVideoBtn.classList.remove('hidden');
+                    }
+                    
+                    // 显示/隐藏下一个按钮
+                    if (currentVideoId >= worksData.length) {
+                        nextVideoBtn.classList.add('hidden');
+                    } else {
+                        nextVideoBtn.classList.remove('hidden');
+                    }
+                }
+                
+                // 切换到上一个视频
+                function prevVideo() {
+                    if (currentVideoId > 1) {
+                        currentVideoId--;
+                        const work = worksData.find(w => w.id === currentVideoId);
+                        if (work) {
+                            loadVideoDetail(work);
+                            detailVideo.play();
+                            updateNavButtons(worksData);
+                        }
+                    }
+                }
+                
+                // 切换到下一个视频
+                function nextVideo() {
+                    if (currentVideoId < worksData.length) {
+                        currentVideoId++;
+                        const work = worksData.find(w => w.id === currentVideoId);
+                        if (work) {
+                            loadVideoDetail(work);
+                            detailVideo.play();
+                            updateNavButtons(worksData);
+                        }
+                    }
+                }
+                
+                // 绑定导航按钮事件
+                prevVideoBtn.addEventListener('click', prevVideo);
+                nextVideoBtn.addEventListener('click', nextVideo);
+                
+                // 键盘事件监听
+                document.addEventListener('keydown', function(e) {
+                    // 视频详情页键盘事件
+                    if (videoDetail.style.display === 'flex') {
+                        switch(e.key) {
+                            case 'ArrowLeft':
+                                prevVideo();
+                                break;
+                            case 'ArrowRight':
+                                nextVideo();
+                                break;
+                            case 'Escape':
+                                videoDetail.style.display = 'none';
+                                detailVideo.pause();
+                                break;
+                        }
+                    }
+                    
+                    // 简历弹窗键盘事件
+                    if (resumeModal.style.display === 'flex' && e.key === 'Escape') {
+                        resumeModal.style.display = 'none';
+                    }
+                    
+                    // 微信弹窗键盘事件
+                    if (wechatModal.style.display === 'flex' && e.key === 'Escape') {
+                        wechatModal.style.display = 'none';
+                    }
+                });
+                
+                // 关闭详情页
+                closeDetailBtn.addEventListener('click', function() {
+                    videoDetail.style.display = 'none';
+                    detailVideo.pause();
+                });
+                
+                // 详情页视频播放控制
+                detailVideo.addEventListener('play', function() {
+                    // 暂停其他所有视频
+                    document.querySelectorAll('.work-card video').forEach(v => {
+                        if (v !== detailVideo) v.pause();
+                    });
+                });
+                
+                // 点击详情页外部关闭
+                videoDetail.addEventListener('click', function(e) {
+                    if (e.target === videoDetail) {
+                        videoDetail.style.display = 'none';
+                        detailVideo.pause();
+                    }
+                });
+            }
+            
+            // 初始化页面
+            initializePage();
+            
+            // 音频播放控制
+            const audioPlayBtn = document.getElementById('audio-play-btn');
+            const backgroundAudio = document.getElementById('background-audio');
+            let isAudioPlaying = false;
+            
+            audioPlayBtn.addEventListener('click', function() {
+                if (isAudioPlaying) {
+                    backgroundAudio.pause();
+                    audioPlayBtn.innerHTML = '<i class="fas fa-play"></i>';
+                } else {
+                    backgroundAudio.play();
+                    audioPlayBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                }
+                isAudioPlaying = !isAudioPlaying;
+            });
+            
+            // 功能按钮点击事件
+            const wechatBtn = document.getElementById('wechat-btn');
+            const resumeBtn = document.getElementById('resume-btn');
+            const wechatModal = document.getElementById('wechat-modal');
+            const closeWechatModalBtn = document.getElementById('close-wechat-modal');
+            const resumeModal = document.getElementById('resume-modal');
+            const closeResumeModalBtn = document.getElementById('close-resume-modal');
+            
+            // 微信联系按钮 - 打开二维码弹窗
+            wechatBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                wechatModal.style.display = 'flex';
+            });
+            
+            // 关闭微信弹窗
+            closeWechatModalBtn.addEventListener('click', function() {
+                wechatModal.style.display = 'none';
+            });
+            
+            // 点击微信弹窗外部关闭
+            wechatModal.addEventListener('click', function(e) {
+                if (e.target === wechatModal) {
+                    wechatModal.style.display = 'none';
+                }
+            });
+            
+            // 我的简历按钮 - 打开简历弹窗
+            resumeBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (pageData.resumeJpgUrl) {
+                    resumeModal.style.display = 'flex';
+                } else {
+                    alert('请先设置简历图片链接！您可以在编辑控制面板的"功能按钮编辑区"中设置。');
+                }
+            });
+            
+            // 关闭简历弹窗
+            closeResumeModalBtn.addEventListener('click', function() {
+                resumeModal.style.display = 'none';
+            });
+            
+            // 点击简历弹窗外部关闭
+            resumeModal.addEventListener('click', function(e) {
+                if (e.target === resumeModal) {
+                    resumeModal.style.display = 'none';
+                }
+            });
+            
+            // 简历图片点击放大功能
+            const resumeImg = document.getElementById('resume-img');
+            resumeImg.addEventListener('click', function() {
+                if (this.style.transform === 'scale(1.5)') {
+                    this.style.transform = 'scale(1)';
+                } else {
+                    this.style.transform = 'scale(1.5)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
